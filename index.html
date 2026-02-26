@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Telemedicine System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ROLE SELECTION -->
+<div class="app" id="roleScreen">
+    <h1>👤 Select Role</h1>
+    <button onclick="selectRole('patient')">Patient</button>
+    <button onclick="selectRole('doctor')">Doctor</button>
+</div>
+
+<!-- PATIENT SCREEN -->
+<div class="app hidden" id="patientScreen">
+    <h1>🩺 Book Appointment</h1>
+
+    <form id="appointmentForm">
+        <input type="text" id="patientName" placeholder="Patient Name" required>
+
+        <!-- Doctor + Expertise -->
+        <select id="doctorSelect" required>
+            <option value="">Select Doctor</option>
+        </select>
+
+        <input type="date" id="appointmentDate" required>
+
+        <select id="timeSlot" required>
+            <option value="">Select Time Slot</option>
+            <option value="10:00 AM">10:00 AM</option>
+            <option value="10:30 AM">10:30 AM</option>
+            <option value="11:00 AM">11:00 AM</option>
+            <option value="11:30 AM">11:30 AM</option>
+            <option value="12:00 PM">12:00 PM</option>
+        </select>
+
+        <button type="submit">Book Appointment</button>
+    </form>
+
+    <div class="result" id="result"></div>
+</div>
+
+<!-- DOCTOR SCREEN -->
+<div class="app hidden" id="doctorScreen">
+    <h1>👨‍⚕️ Doctor Dashboard</h1>
+
+    <!-- Doctor identity -->
+    <select id="doctorLoginSelect">
+        <option value="">Select Your Name</option>
+    </select>
+
+    <ul id="appointmentList"></ul>
+</div>
+<!-- Floating Help Box -->
+<div class="floating-help">
+    <textarea id="helpMessage" placeholder="Need help? Type here..."></textarea>
+    <button onclick="sendHelp()">Ask</button>
+</div>
+
+<!-- Floating Emergency Button -->
+<button class="emergency-float" onclick="emergencyConsult()">
+    🚨
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
